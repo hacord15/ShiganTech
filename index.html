@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Shigan TechSolutions | Energetic Engineering</title>
+  <!-- Google Fonts + modern reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefefe;
+      color: #121826;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* ----- ENERGETIC COLOR PALETTE ----- */
+    :root {
+      --primary-dark: #0a1c3a;
+      --primary: #1e3a6f;
+      --primary-glow: #2b4c8c;
+      --accent: #ff6b35;
+      --accent-light: #ff8c5a;
+      --energy-teal: #2dd4bf;
+      --energy-teal-dark: #14b8a6;
+      --bg-soft: #f8fafc;
+      --card-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .section {
+      padding: 5rem 0;
+      border-bottom: 1px solid #eef2f8;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, var(--accent), var(--accent-light));
+      color: white;
+      border: none;
+      box-shadow: 0 6px 14px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(255, 107, 53, 0.4);
+      background: linear-gradient(105deg, #ff5e2e, #ff7a4a);
+    }
+
+    /* ----- NAVBAR (sticky, no gap) ----- */
+    .navbar {
+      background: rgba(10, 28, 58, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(45, 212, 191, 0.3);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: linear-gradient(125deg, #fff, var(--energy-teal));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #f0f4fa;
+      padding: 8px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 40px;
+      left: 0;
+      background: white;
+      min-width: 200px;
+      border-radius: 1rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+      padding: 0.6rem 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 150;
+      border: 1px solid #eef2ff;
+    }
+
+    .dropdown-menu a {
+      color: #1e293b;
+      padding: 0.6rem 1.2rem;
+      display: block;
+      font-weight: 500;
+    }
+
+    .dropdown-menu a:hover {
+      background: #f1f5f9;
+      color: var(--accent);
+    }
+
+    .nav-links li:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 880px) {
+      .hamburger { display: block; }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 70px);
+        background: var(--primary-dark);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 1.5rem;
+        gap: 1.8rem;
+        transition: left 0.3s ease;
+        z-index: 200;
+        overflow-y: auto;
+      }
+      .nav-links.active { left: 0; }
+      .dropdown-menu {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background: rgba(255,255,255,0.08);
+        padding-left: 1rem;
+        display: none;
+        border-left: 2px solid var(--energy-teal);
+      }
+      .nav-links li.open .dropdown-menu { display: block; }
+    }
+
+    /* ----- HERO SLIDER - FULL WIDTH ----- */
+    .hero-slider {
+      padding: 0;
+      margin: 0;
+    }
+    .slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.7s cubic-bezier(0.25, 0.95, 0.45, 1);
+    }
+    .slide {
+      flex: 0 0 100%;
+      min-height: 600px;
+      position: relative;
+      background-size: cover;
+      background-position: center 25%;
+      display: flex;
+      align-items: center;
+    }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 70%, rgba(0, 0, 0, 0.2) 100%);
+      z-index: 1;
+    }
+    .slide-content {
+      position: relative;
+      z-index: 3;
+      max-width: 650px;
+      padding: 2rem 3rem;
+      color: white;
+      margin-left: 5%;
+    }
+    .slide-tag {
+      background: rgba(45, 212, 191, 0.9);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .slide h2 {
+      text-align: left;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: none;
+      color: white;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      z-index: 20;
+      color: var(--primary);
+    }
+    .slider-btn:hover { background: white; color: var(--accent); }
+    .btn-prev { left: 20px; }
+    .btn-next { right: 20px; }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: var(--accent);
+      width: 32px;
+    }
+
+    /* Cards & grids (original) */
+    .grid-3, .grid-4, .grid-5 {
+      display: grid;
+      gap: 2rem;
+    }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      transition: all 0.3s;
+      border: 1px solid #eef2ff;
+      box-shadow: var(--card-shadow);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--energy-teal);
+    }
+    .badge {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+    .tech-item {
+      background: #eef2ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Calculator */
+    .calculator-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid #eef2ff;
+    }
+    .calc-input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .calc-field {
+      flex: 1;
+      min-width: 140px;
+    }
+    .calc-field input {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 2rem;
+      border: 1px solid #e2e8f0;
+    }
+    .savings-result {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .result-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Industry Focus Cards (4 big) */
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .industry-card {
+      position: relative;
+      height: 380px;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .industry-card:hover { transform: translateY(-10px); }
+    .industry-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .industry-card:hover .industry-img { transform: scale(1.08); }
+    .industry-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.4));
+      z-index: 1;
+    }
+    .industry-content {
+      position: absolute;
+      bottom: 0;
+      padding: 1.8rem;
+      z-index: 2;
+      color: white;
+    }
+    .industry-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .industry-card:hover .industry-icon { background: var(--accent); }
+    .industry-icon i { font-size: 1.6rem; color: white; }
+    .industry-content h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+
+    /* Services Big Cards */
+    .services-big-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .service-big-card {
+      position: relative;
+      height: 460px;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .service-big-card:hover { transform: translateY(-8px); }
+    .service-bg-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .service-big-card:hover .service-bg-img { transform: scale(1.05); }
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.4));
+      z-index: 1;
+    }
+    .service-card-content {
+      position: absolute;
+      bottom: 0;
+      padding: 2rem;
+      z-index: 2;
+      color: white;
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border-radius: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .service-big-card:hover .service-icon { background: var(--accent); }
+    .service-card-content h3 { font-size: 2rem; font-weight: 800; margin-bottom: 0.6rem; }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--energy-teal);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .service-link:hover { gap: 0.8rem; color: white; }
+
+    /* NEW: High-Precision Engineering Section (dark theme) */
+    .precision-section {
+      background: linear-gradient(125deg, #0a1c3a 0%, #102b4e 100%);
+      padding: 5rem 0;
+      color: white;
+    }
+    .precision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .precision-tag {
+      color: var(--energy-teal);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .precision-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .precision-text {
+      color: #cbd5e6;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .precision-btn {
+      background: var(--accent);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.3s;
+    }
+    .precision-btn:hover {
+      background: #ff5722;
+      transform: translateY(-2px);
+    }
+    .precision-video {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.4);
+    }
+    .precision-video iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+    }
+    @media (max-width: 880px) {
+      .precision-grid { grid-template-columns: 1fr; text-align: center; }
+      .precision-title { font-size: 2rem; }
+    }
+
+    /* Blog section (Latest Articles) */
+    .blog-section {
+      background: white;
+      padding: 5rem 0;
+    }
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .blog-header h2 {
+      text-align: left;
+      margin-bottom: 0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+      transition: 0.3s;
+      border: 1px solid #eef2ff;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+    }
+    .blog-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .blog-card:hover .blog-img { transform: scale(1.03); }
+    .blog-content {
+      padding: 1.5rem;
+    }
+    .blog-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      margin-bottom: 0.8rem;
+    }
+    .blog-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .blog-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .blog-link:hover { gap: 0.8rem; }
+
+    /* Contact section */
+    .contact-banner-section {
+      background: linear-gradient(125deg, #0a1c3a 0%, #0e2a4f 100%);
+      position: relative;
+    }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-info { color: white; }
+    .contact-detail-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail-item i {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--energy-teal);
+    }
+    .contact-form {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 2rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 1.2rem;
+    }
+    .contact-form button {
+      background: var(--accent);
+      color: white;
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 2rem;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--primary-dark);
+      color: #cbd5e6;
+    }
+    @media (max-width: 780px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .precision-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <span class="logo"><i class="fas fa-bolt"></i> Shigan TechSolutions</span>
+    <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">About <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu"><li><a href="#">Our Story</a></li><li><a href="#">Leadership</a></li><li><a href="#">Sustainability</a></li></ul>
+      </li>
+      <li><a href="#">Services <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu"><li><a href="#">CNG Retrofit</a></li><li><a href="#">LNG Solutions</a></li><li><a href="#">Dual Fuel Systems</a></li><li><a href="#">Fleet Consulting</a></li></ul>
+      </li>
+      <li><a href="#">Sectors <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu"><li><a href="#">Automotive</a></li><li><a href="#">Locomotive</a></li><li><a href="#">Marine</a></li><li><a href="#">Off-Highway</a></li></ul>
+      </li>
+      <li><a href="#">Resources <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu"><li><a href="#">Case Studies</a></li><li><a href="#">Whitepapers</a></li><li><a href="#">Savings Calculator</a></li></ul>
+      </li>
+      <li><a href="#calculator">Savings</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- FULL WIDTH HERO SLIDER -->
+<section class="hero-slider">
+  <div class="slider-container">
+    <div class="slider-wrapper" id="sliderWrapper">
+      <div class="slide" style="background-image: url('https://images.pexels.com/photos/7897507/pexels-photo-7897507.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+        <div class="slide-content"><span class="slide-tag"><i class="fas fa-bolt"></i> Innovative Engineering</span><h2>Diesel to CNG<br>(monofuel)</h2><p>Small & medium range application. Achieved seamless output for 55 ton truck on monofuel CNG.</p><a href="#" class="btn btn-primary">Get Started <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.pexels.com/photos/2973629/pexels-photo-2973629.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+        <div class="slide-content"><span class="slide-tag"><i class="fas fa-truck"></i> Public Transport Innovation</span><h2>Diesel to LNG<br>(monofuel)</h2><p>Crafted for long haul heavy duty application. Achieved 60 ton on monofuel LNG.</p><a href="#" class="btn btn-primary">Explore Solutions <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.pexels.com/photos/842540/pexels-photo-842540.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+        <div class="slide-content"><span class="slide-tag"><i class="fas fa-train"></i> Railway Transformation</span><h2>Dual fuel system<br>(Diesel + CNG/LNG)</h2><p>Engineered for locomotives and heavy applications like HEMM.</p><a href="#" class="btn btn-primary">View Projects <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+    <button class="slider-btn btn-prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-btn btn-next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="dots" id="dotsContainer"></div>
+</section>
+
+<!-- About section -->
+<section id="about" class="section">
+  <div class="container">
+    <h2>⚙️ OEM-Standard Mono Fuel & Dual Fuel Retro-fitment</h2>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p>Shigan TechSolutions Private Limited is a technology-driven engineering company specializing in aftermarket retro-fitment of in-use diesel vehicles / equipment to operate on alternative fuels such as CNG, LNG, and Hydrogen. Delivering mono-fuel and dual-fuel solutions across Automotive, Locomotive, Marine, Off-highways and Industrial applications.</p>
+      <p style="margin-top: 1rem;"><strong>Part of the Shigan Group — 25+ years of expertise</strong> | Driving India's Clean Fuel Future 🌿</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- here -->
+
+<!-- NEW: High-Precision Engineering Solutions Section -->
+<section class="precision-section">
+    <div class="container">
+      <div class="precision-grid">
+        <div>
+          <div class="precision-tag"><i class="fas fa-microchip"></i> Who We Are</div>
+          <h2 class="precision-title">High-Precision Engineering Solutions</h2>
+          <p class="precision-text">We are a global leader in high-precision engineering solutions, specializing in the manufacturing of complex products. Our offerings include <strong>build-to-print</strong> and <strong>build-to-specifications</strong>, covering machining, fabrication, assembly, testing, and custom-engineered solutions tailored to specific client requirements.</p>
+          <a href="#" class="precision-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="precision-video">
+          <iframe src="https://player.vimeo.com/video/1165936849?h=cf30f305c6&autoplay=1&loop=0&muted=1" title="Corporate Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+<!-- Sectors (original) -->
+<section id="sectors" class="section">
+  <div class="container">
+    <h2>Solutions by Sector 🌍</h2>
+    <div class="grid-4">
+      <div class="card"><h3>🚍 Automotive</h3><p>Buses, trucks & prime movers · Retrofitment & Calibration · STU Deployment</p></div>
+      <div class="card"><h3>🚆 Locomotive</h3><p>CNG/LNG dual fuel systems · High-Pressure Fuel Systems · Railway Compliance</p></div>
+      <div class="card"><h3>⚓ Marine</h3><p>Commercial & inland vessels · Marine-Grade Hardware · Anti-Corrosion Design</p></div>
+      <div class="card"><h3>⛏️ Off-Highway</h3><p>Mining & construction equipment · High Torque Retention · Mine-Site Support</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Industry Focus Section -->
+<section class="section">
+    <div class="container">
+      <h2>Industry Focus 🌐</h2>
+      <div class="industry-grid">
+        <div class="industry-card"><img class="industry-img" src="https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Automotive"><div class="industry-overlay"></div><div class="industry-content"><div class="industry-icon"><i class="fas fa-car"></i></div><h3>Automotive</h3><p>Fleet retrofitting for buses, trucks & prime movers.</p></div></div>
+        <div class="industry-card"><img class="industry-img" src="https://images.pexels.com/photos/163016/train-railway-locomotive-steam-locomotive-163016.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Locomotive"><div class="industry-overlay"></div><div class="industry-content"><div class="industry-icon"><i class="fas fa-train"></i></div><h3>Locomotive</h3><p>High-pressure dual fuel systems with railway compliance.</p></div></div>
+        <div class="industry-card"><img class="industry-img" src="https://images.pexels.com/photos/2257739/pexels-photo-2257739.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Marine"><div class="industry-overlay"></div><div class="industry-content"><div class="industry-icon"><i class="fas fa-ship"></i></div><h3>Marine</h3><p>Commercial vessels with marine-grade hardware.</p></div></div>
+        <div class="industry-card"><img class="industry-img" src="https://images.pexels.com/photos/1587927/industrial-excavator-heavy-machinery-construction-1587927.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Off-Highway"><div class="industry-overlay"></div><div class="industry-content"><div class="industry-icon"><i class="fas fa-hard-hat"></i></div><h3>Off-Highway</h3><p>Mining & construction equipment, extreme condition ready.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+
+
+<!-- Key Benefits -->
+<section class="section">
+  <div class="container">
+    <h2>Key Benefits ⚡</h2>
+    <div class="grid-5">
+      <div class="card"><span class="badge">25-35%</span><h3>Lower Operation Cost</h3></div>
+      <div class="card"><span class="badge">10% Better</span><h3>Fuel Efficiency</h3></div>
+      <div class="card"><span class="badge">Reduced</span><h3>Carbon Emissions</h3></div>
+      <div class="card"><span class="badge">OEM Standard</span><h3>Quality & Genuine Parts</h3></div>
+      <div class="card"><span class="badge">Longer</span><h3>Engine Life</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Big Cards -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="text-center mb-12">
+      <span class="text-sm uppercase tracking-wider font-semibold" style="color: var(--accent); letter-spacing: 1px;">Premium Retrofit Solutions</span>
+      <h2 class="text-3xl md:text-5xl font-bold mt-3" style="background: linear-gradient(135deg, var(--primary), var(--accent)); background-clip: text; -webkit-background-clip: text; color: transparent;">Engineered for Excellence</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mt-4 text-lg">State-of-the-art conversion technologies delivering unmatched performance and savings</p>
+    </div>
+    <div class="services-big-grid">
+      <div class="service-big-card"><img class="service-bg-img" src="https://images.pexels.com/photos/2914090/pexels-photo-2914090.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="CNG"><div class="service-overlay"></div><div class="service-card-content"><div class="service-icon"><i class="fas fa-gas-pump"></i></div><h3>High-Capacity CNG / LNG</h3><p>Pioneering conversion for heavy logistics & Indian Railways.</p><a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="service-big-card"><img class="service-bg-img" src="https://images.pexels.com/photos/3042642/pexels-photo-3042642.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dual Fuel"><div class="service-overlay"></div><div class="service-card-content"><div class="service-icon"><i class="fas fa-sync-alt"></i></div><h3>Dual Fuel Integration</h3><p>Diesel + CNG/LNG seamless switching for locomotives, HEMM.</p><a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a></div></div>
+      <div class="service-big-card"><img class="service-bg-img" src="https://images.pexels.com/photos/1309594/pexels-photo-1309594.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Upgrade"><div class="service-overlay"></div><div class="service-card-content"><div class="service-icon"><i class="fas fa-chart-line"></i></div><h3>BS-III / BS-IV Upgrades</h3><p>Extend engine life, reduce emissions with advanced calibration.</p><a href="#" class="service-link">Learn more <i class="fas fa-arrow-right"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Advanced Technology Features -->
+<section class="section">
+  <div class="container">
+    <h2>Advanced Technology Features</h2>
+    <div class="tech-list">
+      <span class="tech-item"><i class="fas fa-microchip"></i> MPFI System (+15% Efficiency)</span>
+      <span class="tech-item"><i class="fas fa-chart-line"></i> Closed Loop Control</span>
+      <span class="tech-item"><i class="fas fa-shield-alt"></i> Engine Protection</span>
+      <span class="tech-item"><i class="fas fa-tachometer-alt"></i> Speed Limiter</span>
+      <span class="tech-item"><i class="fas fa-diagnoses"></i> OBD-II Diagnostic</span>
+    </div>
+  </div>
+</section>
+
+<!-- Savings Calculator -->
+<section id="calculator" class="section">
+  <div class="container">
+    <h2>💰 Monthly Savings Estimator</h2>
+    <div class="calculator-card">
+      <div class="calc-input-group">
+        <div class="calc-field"><label>📆 Monthly Distance (km)</label><input type="number" id="distance" value="4500"></div>
+        <div class="calc-field"><label>⛽ Diesel Price (₹/L)</label><input type="number" id="dieselPrice" value="94"></div>
+        <div class="calc-field"><label>💨 CNG Price (₹/kg)</label><input type="number" id="cngPrice" value="68"></div>
+        <div class="calc-field"><label>📊 Diesel Eff (km/L)</label><input type="number" id="dieselEff" value="4.5" step="0.1"></div>
+        <div class="calc-field"><label>🌱 CNG Eff (km/kg)</label><input type="number" id="cngEff" value="5.2" step="0.1"></div>
+      </div>
+      <div class="savings-result">
+        <div class="result-block"><span class="result-value" id="monthlySave">₹0</span><br>Monthly Savings</div>
+        <div class="result-block"><span class="result-value" id="annualSave">₹0</span><br>Annual Savings</div>
+        <div class="result-block"><span class="result-value" id="savePerKm">₹0</span><br>Savings per km</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Section (Latest Articles) -->
+<section class="blog-section">
+  <div class="container">
+    <div class="blog-header">
+      <h2>Latest Articles <span style="color: var(--accent);">Updated Daily</span></h2>
+      <a href="#" class="btn btn-primary" style="background: var(--accent);">More Detail <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.pexels.com/photos/7078928/pexels-photo-7078928.jpeg?auto=compress&cs=tinysrgb&w=600" alt="blog1">
+        <div class="blog-content">
+          <div class="blog-meta"><span><i class="far fa-calendar-alt"></i> Feb 28, 2026</span><span><i class="far fa-comment"></i> 24 Comments</span></div>
+          <h3 class="blog-title">Exporters Achieve Cost Savings Throughout</h3>
+          <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.pexels.com/photos/6334495/pexels-photo-6334495.jpeg?auto=compress&cs=tinysrgb&w=600" alt="blog2">
+        <div class="blog-content">
+          <div class="blog-meta"><span><i class="far fa-calendar-alt"></i> Feb 28, 2026</span><span><i class="far fa-comment"></i> 24 Comments</span></div>
+          <h3 class="blog-title">Deliveright Logistics Expands Service to West</h3>
+          <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.pexels.com/photos/6334503/pexels-photo-6334503.jpeg?auto=compress&cs=tinysrgb&w=600" alt="blog3">
+        <div class="blog-content">
+          <div class="blog-meta"><span><i class="far fa-calendar-alt"></i> Feb 28, 2026</span><span><i class="far fa-comment"></i> 24 Comments</span></div>
+          <h3 class="blog-title">Software May Be Best Bet to Conquer Final Mile</h3>
+          <a href="#" class="blog-link">Read More <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-banner-section section">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Let’s drive the future <br>together 🌱</h3>
+        <p>Need a customized retro-fitment solution? Our team of alternative fuel experts is ready to assist you.</p>
+        <div class="contact-details">
+          <div class="contact-detail-item"><i class="fas fa-map-marker-alt"></i> <span>Shigan TechSolutions, Gurugram, India</span></div>
+          <div class="contact-detail-item"><i class="fas fa-phone-alt"></i> <span>+91 124 456 7890</span></div>
+          <div class="contact-detail-item"><i class="fas fa-envelope"></i> <span>hello@shigantechsolutions.com</span></div>
+        </div>
+        <div style="margin-top: 2rem; background: rgba(45,212,191,0.15); border-radius: 1.5rem; padding: 1rem; border-left: 4px solid var(--energy-teal);">
+          <i class="fas fa-bullhorn"></i> <strong>Partial banner offer:</strong> Free consultation for fleet conversions above 10 vehicles.
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="margin-bottom: 1.2rem; color: var(--primary);">Send us a message</h3>
+        <form id="contactForm">
+          <input type="text" placeholder="Full name *" required>
+          <input type="email" placeholder="Email address *" required>
+          <input type="tel" placeholder="Phone number">
+          <textarea rows="4" placeholder="Tell us about your requirement..."></textarea>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Submit Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Shigan TechSolutions — Energetic engineering for a cleaner tomorrow 🌱</p>
+</footer>
+
+<script>
+  // Mobile menu & dropdowns (preserved logic)
+  const hamburger = document.getElementById('hamburgerBtn');
+  const navLinksEl = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinksEl.classList.toggle('active'));
+  if (window.innerWidth <= 880) {
+    document.querySelectorAll('.nav-links > li').forEach(item => {
+      const link = item.querySelector('a');
+      if (item.querySelector('.dropdown-menu')) {
+        link.addEventListener('click', (e) => { e.preventDefault(); item.classList.toggle('open'); });
+      }
+    });
+  }
+  window.addEventListener('resize', () => { if (window.innerWidth > 880) document.querySelectorAll('.nav-links > li').forEach(li => li.classList.remove('open')); });
+
+  // Carousel automation
+  const wrapper = document.getElementById('sliderWrapper');
+  const slides = document.querySelectorAll('.slide');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('dotsContainer');
+  let currentIdx = 0, total = slides.length;
+  function createDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === currentIdx) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+  function updateDots() { document.querySelectorAll('.dot').forEach((dot, i) => i === currentIdx ? dot.classList.add('active') : dot.classList.remove('active')); }
+  function goToSlide(index) { currentIdx = (index + total) % total; wrapper.style.transform = `translateX(-${currentIdx * 100}%)`; updateDots(); }
+  function nextSlide() { goToSlide(currentIdx + 1); }
+  function prevSlide() { goToSlide(currentIdx - 1); }
+  prevBtn.addEventListener('click', prevSlide);
+  nextBtn.addEventListener('click', nextSlide);
+  createDots(); goToSlide(0);
+  let touchStart = 0, touchEnd = 0;
+  document.querySelector('.slider-container').addEventListener('touchstart', e => touchStart = e.changedTouches[0].screenX);
+  document.querySelector('.slider-container').addEventListener('touchend', e => { touchEnd = e.changedTouches[0].screenX; if (touchEnd < touchStart - 50) nextSlide(); if (touchEnd > touchStart + 50) prevSlide(); });
+  let autoplay = setInterval(() => nextSlide(), 5500);
+  document.querySelector('.slider-container').addEventListener('mouseenter', () => clearInterval(autoplay));
+  document.querySelector('.slider-container').addEventListener('mouseleave', () => { autoplay = setInterval(() => nextSlide(), 5500); });
+
+  // Savings Calculator
+  const distanceInput = document.getElementById('distance');
+  const dieselPrice = document.getElementById('dieselPrice');
+  const cngPrice = document.getElementById('cngPrice');
+  const dieselEff = document.getElementById('dieselEff');
+  const cngEff = document.getElementById('cngEff');
+  const monthlySpan = document.getElementById('monthlySave');
+  const annualSpan = document.getElementById('annualSave');
+  const perKmSpan = document.getElementById('savePerKm');
+  function updateCalc() {
+    let dist = parseFloat(distanceInput.value) || 0, dPrice = parseFloat(dieselPrice.value) || 0, cPrice = parseFloat(cngPrice.value) || 0, dEff = parseFloat(dieselEff.value) || 1, cEff = parseFloat(cngEff.value) || 1;
+    if (dist <= 0) { monthlySpan.innerText = '₹0'; annualSpan.innerText = '₹0'; perKmSpan.innerText = '₹0'; return; }
+    const dieselCost = (dist / dEff) * dPrice;
+    const cngCost = (dist / cEff) * cPrice;
+    const save = Math.max(0, dieselCost - cngCost);
+    monthlySpan.innerText = `₹${save.toFixed(0)}`;
+    annualSpan.innerText = `₹${(save * 12).toFixed(0)}`;
+    perKmSpan.innerText = `₹${(save / dist).toFixed(2)}`;
+  }
+  [distanceInput, dieselPrice, cngPrice, dieselEff, cngEff].forEach(inp => inp.addEventListener('input', updateCalc));
+  updateCalc();
+
+  // Contact form alert
+  document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); alert("Thank you! Shigan team will reach out shortly."); e.target.reset(); });
+</script>
+</body>
+</html>
